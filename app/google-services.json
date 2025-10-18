@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "885256417149",
+    "project_id": "sosapp-5d201",
+    "storage_bucket": "sosapp-5d201.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:885256417149:android:bc003b2e442efb3c6f2614",
+        "android_client_info": {
+          "package_name": "com.example.sos"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDKExs0MKftRUnYaRHlPknAhCeY8MiS6Q8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
