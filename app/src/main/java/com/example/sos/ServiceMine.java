@@ -159,12 +159,20 @@ public class ServiceMine extends Service implements SensorEventListener {
                             String message = "Hey, " + c.getName() + " " + msg + "\n\nHere are my coordinates :\n" + myLocation;
                             manager.sendTextMessage(c.getNumber(), null, message, null, null);
                         }
+                        Intent mediaIntent = new Intent(this, MainActivity.class);
+                        mediaIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                        mediaIntent.putExtra("from_service", true); // indicate that it's from SOS shake
+                        startActivity(mediaIntent);
                     }
                     else {
                         for (ContactModel c : list) {
                             manager.sendTextMessage(c.getNumber(), null,
                                     "Hey, " + c.getName() +" I am in DANGER, i need help. Please urgently reach me out. "+"\n\nHere are my coordinates :\n" + myLocation, null, null);
                         }
+                        Intent mediaIntent = new Intent(this, MainActivity.class);
+                        mediaIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                        mediaIntent.putExtra("from_service", true); // indicate that it's from SOS shake
+                        startActivity(mediaIntent);
                     }
 
                     lastShakeTime = currentTime;

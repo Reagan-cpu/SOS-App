@@ -91,6 +91,19 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             return true;
     }
 
+    public ArrayList<String> getAllContacts() {
+        ArrayList<String> contacts = new ArrayList<>();
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT " + MOBILE_COLUMN + " FROM " + TABLE_NAME, null);
+        if (cursor.moveToFirst()) {
+            do {
+                contacts.add(cursor.getString(0)); // Add phone number to list
+            } while (cursor.moveToNext());
+        }
+        cursor.close();
+        return contacts;
+    }
+
     public boolean deleteData (String id) {
         SQLiteDatabase db = this.getWritableDatabase();
         int result = db.delete(TABLE_NAME, " ID = ?",new String[]{id});

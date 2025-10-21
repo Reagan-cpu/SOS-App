@@ -1,213 +1,23 @@
-//package com.example.sos;
-//
-//import android.Manifest;
-//import android.app.AlertDialog;
-//import android.app.NotificationChannel;
-//import android.app.NotificationManager;
-//import android.content.Context;
-//import android.content.DialogInterface;
-//import android.content.Intent;
-//import android.content.IntentSender;
-//import android.content.pm.PackageManager;
-//import android.location.LocationManager;
-//import android.net.Uri;
-//import android.os.Build;
-//import android.os.Bundle;
-//import android.view.View;
-//import android.widget.Toast;
-//
-//import androidx.annotation.NonNull;
-//import androidx.appcompat.app.AppCompatActivity;
-//import androidx.core.app.ActivityCompat;
-//import androidx.core.content.ContextCompat;
-//
-//import com.google.android.gms.common.api.ResolvableApiException;
-//import com.google.android.gms.location.LocationRequest;
-//import com.google.android.gms.location.LocationServices;
-//import com.google.android.gms.location.LocationSettingsRequest;
-//import com.google.android.gms.location.LocationSettingsResponse;
-//import com.google.android.gms.location.SettingsClient;
-//import com.google.android.gms.tasks.OnFailureListener;
-//import com.google.android.gms.tasks.Task;
-//import com.google.android.material.snackbar.Snackbar;
-//
-//import java.util.ArrayList;
-//import java.util.List;
-//
-//
-//public class MainActivity extends AppCompatActivity {
-//
-//    private static final int REQUEST_CODE = 11;
-//    int contactList;
-//    DatabaseHelper databaseHelper;
-//    private static final int REQUEST_CHECK_SETTING = 10;
-//    String[] permissions = {
-//            Manifest.permission.SEND_SMS,
-//            Manifest.permission.ACCESS_COARSE_LOCATION,
-//            Manifest.permission.ACCESS_FINE_LOCATION
-//    };
-//
-//    @Override
-//    protected void onStart() {
-//        super.onStart();
-//
-//        databaseHelper = new DatabaseHelper(this);
-//        contactList = databaseHelper.count();
-//
-//        if(contactList==0){
-//            Intent intent = new Intent(this, RegisterNumberActivity.class);
-//            startActivity(intent);
-//            Toast.makeText(this, "Register at least one contact", Toast.LENGTH_LONG).show();
-//            finish();
-//        }
-//    }
-//
-//    @Override
-//    protected void onCreate(Bundle savedInstanceState) {
-//        super.onCreate(savedInstanceState);
-//        setContentView(R.layout.activity_main);
-//
-//        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-//            NotificationChannel channel = new NotificationChannel("MYID", "CHANNELFOREGROUND", NotificationManager.IMPORTANCE_DEFAULT);
-//
-//            NotificationManager m = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
-//            m.createNotificationChannel(channel);
-//        }
-//
-//    }
-//
-//    public void stopServiceV(View view) {
-//
-//        Intent notificationIntent = new Intent(this,ServiceMine.class);
-//        notificationIntent.setAction("stop");
-//        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-//            getApplicationContext().startForegroundService(notificationIntent);
-//            Snackbar.make(findViewById(android.R.id.content),"Service Stopped!", Snackbar.LENGTH_LONG).show();
-//        }
-//    }
-//
-//    public void startServiceV(View view) {
-//
-//        List<String> permissionList = new ArrayList<>();
-//        for (String permission : permissions) {
-//            if (ContextCompat.checkSelfPermission(this, permission) != PackageManager.PERMISSION_GRANTED) {
-//                permissionList.add(permission);
-//            }
-//        }
-//
-//        if (!permissionList.isEmpty()) {
-//            //Request permission
-//            ActivityCompat.requestPermissions(this, permissionList.toArray(new String[0]), REQUEST_CODE);
-//        } else {
-//            // All permissions are already granted, you can proceed with your tasks.
-//            LocationManager locationManager = (LocationManager) getSystemService(LOCATION_SERVICE);
-//            boolean isLocationEnabled = locationManager != null && locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER);
-//
-//            if (!isLocationEnabled) {
-//                // Location settings are not enabled, show a dialog to prompt the user to enable them
-//                LocationRequest locationRequest = LocationRequest.create();
-//                locationRequest.setPriority(LocationRequest.PRIORITY_HIGH_ACCURACY);
-//                locationRequest.setInterval(10000);
-//                locationRequest.setFastestInterval(10000 / 2);
-//
-//                LocationSettingsRequest.Builder locationSettingRequestBuilder = new LocationSettingsRequest.Builder();
-//
-//                locationSettingRequestBuilder.addLocationRequest(locationRequest);
-//                locationSettingRequestBuilder.setAlwaysShow(true);
-//
-//                SettingsClient settingsClient = LocationServices.getSettingsClient(MainActivity.this);
-//
-//                Task<LocationSettingsResponse> task = settingsClient.checkLocationSettings(locationSettingRequestBuilder.build());
-//
-//                task.addOnFailureListener(MainActivity.this, new OnFailureListener() {
-//                    @Override
-//                    public void onFailure(@NonNull Exception e) {
-//                        if (e instanceof ResolvableApiException) {
-//
-//                            try {
-//                                ResolvableApiException resolvableApiException = (ResolvableApiException) e;
-//                                resolvableApiException.startResolutionForResult(MainActivity.this, REQUEST_CHECK_SETTING);
-//                            } catch (IntentSender.SendIntentException ex) {
-//                                throw new RuntimeException(ex);
-//                            }
-//                        }
-//                    }
-//                });
-//            }else {
-//                Intent notificationIntent = new Intent(this,ServiceMine.class);
-//                notificationIntent.setAction("Start");
-//                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-//                    getApplicationContext().startForegroundService(notificationIntent);
-//                    Snackbar.make(findViewById(android.R.id.content),"Service Started!", Snackbar.LENGTH_LONG).show();
-//                }
-//            }
-//        }
-//    }
-//
-//    @Override
-//    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
-//        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-//        if (requestCode == REQUEST_CODE) {
-//            // Check if all permissions are granted
-//            boolean allPermissionsGranted = true;
-//            for (int result : grantResults) {
-//                if (result != PackageManager.PERMISSION_GRANTED) {
-//                    allPermissionsGranted = false;
-//                    break;
-//                }
-//            }
-//
-//            if (allPermissionsGranted) {
-//                // All permissions are granted, you can proceed with your tasks.
-//                // For example, start your main activity or perform other operations.
-//
-//            } else {
-//                // Some or all permissions were denied. Handle this situation.
-//                Toast.makeText(this, "Some permissions were denied.", Toast.LENGTH_SHORT).show();
-//
-//                new AlertDialog.Builder(this).setTitle("Permission denied").setMessage("If you reject permission, You can't use this service\n\n" +
-//                                "Please turn on SMS and Location permission at [Setting] > [Permission]")
-//                        .setPositiveButton("PROCEED", new DialogInterface.OnClickListener() {
-//                            @Override
-//                            public void onClick(DialogInterface dialog, int which) {
-//                                openAppSettings();
-//                            }
-//                        }).setNegativeButton("CLOSE", new DialogInterface.OnClickListener() {
-//                            @Override
-//                            public void onClick(DialogInterface dialog, int which) {
-//
-//                                Toast.makeText(MainActivity.this, "SMS Permission denied", Toast.LENGTH_SHORT).show();
-//                                dialog.dismiss();
-//                            }
-//                        }).show();
-//            }
-//        }
-//    }
-//    private void openAppSettings() {
-//        Intent intent = new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
-//        intent.setData(Uri.parse("package:" + getPackageName()));
-//        startActivity(intent);
-//    }
-//}
-
 package com.example.sos;
 
 import android.Manifest;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+
+import android.app.Activity;
 import android.app.ActivityManager;
 import android.app.AlertDialog;
-import android.app.NotificationChannel;
-import android.app.NotificationManager;
 import android.content.Context;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.IntentSender;
 import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
+import android.graphics.Bitmap;
 import android.location.LocationManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.util.Log;
+import android.provider.MediaStore;
 import android.util.TypedValue;
 import android.view.MenuItem;
 import android.view.View;
@@ -216,7 +26,6 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
@@ -227,23 +36,31 @@ import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.location.LocationSettingsRequest;
 import com.google.android.gms.location.LocationSettingsResponse;
 import com.google.android.gms.location.SettingsClient;
-import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.Task;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.snackbar.Snackbar;
-
+import com.google.android.gms.location.Priority;
 import java.util.ArrayList;
 import java.util.List;
-
+import java.io.File;
 
 public class MainActivity extends AppCompatActivity {
 
     private static final int REQUEST_CODE = 11;
+    private static final int REQUEST_CHECK_SETTING = 10;
+
+    private static final int REQUEST_IMAGE_CAPTURE = 101;
+    private static final int REQUEST_VIDEO_CAPTURE = 102;
+    private static final int REQUEST_AUDIO_RECORD = 103;
+    private ActivityResultLauncher<Intent> photoLauncher;
+    private ActivityResultLauncher<Intent> videoLauncher;
+    private ActivityResultLauncher<Intent> audioLauncher;
+    private Uri mediaUri;
+
     int contactList;
     DatabaseHelper databaseHelper;
-    private static final int REQUEST_CHECK_SETTING = 10;
     String[] permissions = {
             Manifest.permission.SEND_SMS,
             Manifest.permission.ACCESS_COARSE_LOCATION,
@@ -260,11 +77,9 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onStart() {
         super.onStart();
-
         databaseHelper = new DatabaseHelper(this);
         contactList = databaseHelper.count();
-
-        if(contactList==0){
+        if(contactList == 0){
             Intent intent = new Intent(this, RegisterNumberActivity.class);
             startActivity(intent);
             Toast.makeText(this, "Register at least one contact", Toast.LENGTH_LONG).show();
@@ -275,7 +90,6 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        // Optionally fetch real service status here if needed
         updateServiceStatus();
     }
 
@@ -283,21 +97,125 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        appBar = findViewById(R.id.topAppBar);
-        setSupportActionBar(appBar);
-        initializeViews();
-        isServiceActive = isMyServiceRunning(ServiceMine.class);
-        Log.d("ManiActivity", String.valueOf(isServiceActive));
-        updateServiceStatus();
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            NotificationChannel channel = new NotificationChannel("MYID", "CHANNELFOREGROUND", NotificationManager.IMPORTANCE_DEFAULT);
+        databaseHelper = new DatabaseHelper(this);
 
-            NotificationManager m = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
-            m.createNotificationChannel(channel);
+        if (getIntent().getBooleanExtra("from_service", false)) {
+            showMediaChoiceDialog();
         }
 
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
+                != PackageManager.PERMISSION_GRANTED ||
+                ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
+                        != PackageManager.PERMISSION_GRANTED ||
+                ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE)
+                        != PackageManager.PERMISSION_GRANTED) {
+            requestAllPermissions();
+        }
+
+        appBar = findViewById(R.id.topAppBar);
+        setSupportActionBar(appBar);
+        photoLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                        // Get the captured image as a small Bitmap
+                        Bitmap photo = (Bitmap) result.getData().getExtras().get("data");
+                        if (photo != null) {
+                            // Save bitmap to temporary file and get Uri
+                            Uri photoUri = Utils.saveBitmapToCache(this, photo, "captured_photo.jpg");
+                            // Send to all emergency contacts
+                            sendMediaToContacts(photoUri);
+                            Toast.makeText(this, "Photo captured and sent!", Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                });
+
+        videoLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                        Uri videoUri = result.getData().getData();
+                        if (videoUri != null) {
+                            sendMediaToContacts(videoUri);
+                            Toast.makeText(this, "Video recorded and sent!", Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                });
+
+        audioLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                        Uri audioUri = result.getData().getData();
+                        if (audioUri != null) {
+                            sendMediaToContacts(audioUri);
+                            Toast.makeText(this, "Audio recorded and sent!", Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                });
+
+        initializeViews();
+        isServiceActive = isMyServiceRunning(ServiceMine.class);
+        updateServiceStatus();
+
+        if (getIntent().getBooleanExtra("from_service", false)) {
+            showMediaChoiceDialog();
+        }
+
+
     }
+
+    private void showMediaChoiceDialog() {
+        String[] options = {"Photo", "Video", "Voice"};
+        new AlertDialog.Builder(this)
+                .setTitle("Send Emergency Media")
+                .setItems(options, (dialog, which) -> {
+                    switch (which) {
+                        case 0:
+                            openCamera(); // Take photo
+                            break;
+                        case 1:
+                            openVideoRecorder(); // Record video
+                            break;
+                        case 2:
+                            openVoiceRecorder(); // Record audio
+                            break;
+                    }
+                })
+                .setCancelable(false)
+                .show();
+    }
+
+    private void openCamera() {
+        Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+        photoLauncher.launch(intent);
+
+    }
+
+    private void openVideoRecorder() {
+        Intent intent = new Intent(MediaStore.ACTION_VIDEO_CAPTURE);
+
+        videoLauncher.launch(intent);
+
+    }
+
+    private void openVoiceRecorder() {
+        Intent intent = new Intent(MediaStore.Audio.Media.RECORD_SOUND_ACTION);
+        audioLauncher.launch(intent);
+
+    }
+
+    private void requestAllPermissions() {
+        String[] permissions = {
+                Manifest.permission.CAMERA,
+                Manifest.permission.RECORD_AUDIO,
+                Manifest.permission.READ_EXTERNAL_STORAGE,
+                Manifest.permission.WRITE_EXTERNAL_STORAGE
+        };
+        ActivityCompat.requestPermissions(this, permissions, 200);
+    }
+
 
     private void initializeViews() {
         statusIcon = findViewById(R.id.statusIcon);
@@ -308,19 +226,53 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void stopServiceV(View view) {
-
-        Intent notificationIntent = new Intent(this,ServiceMine.class);
+        Intent notificationIntent = new Intent(this, ServiceMine.class);
         notificationIntent.setAction("stop");
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            getApplicationContext().startForegroundService(notificationIntent);
-            Snackbar.make(findViewById(android.R.id.content),"Service Stopped!", Snackbar.LENGTH_LONG).show();
-            isServiceActive = false;
-            updateServiceStatus();
-        }
+
     }
 
-    public void startServiceV(View view) {
+    private void sendMediaToContacts(Uri mediaUri) {
+        if (mediaUri == null) {
+            Toast.makeText(this, "No media selected to send", Toast.LENGTH_SHORT).show();
+            return;
+        }
 
+        // Get all saved contacts from SQLite
+        ArrayList<ContactModel> contacts = databaseHelper.fetchData();
+
+        if (contacts.isEmpty()) {
+            Toast.makeText(this, "No emergency contacts found", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        // Combine all contact numbers into a single message text
+        StringBuilder numbers = new StringBuilder();
+        for (ContactModel contact : contacts) {
+            numbers.append(contact.number).append(";");
+        }
+
+        // Create an Intent to send media
+        Intent sendIntent = new Intent(Intent.ACTION_SEND);
+        sendIntent.setType(getMimeType(mediaUri));
+        sendIntent.putExtra(Intent.EXTRA_STREAM, mediaUri);
+        sendIntent.putExtra(Intent.EXTRA_TEXT, "🚨 Emergency! Please help me! My current location and alert media are attached.");
+        sendIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+
+        Intent chooser = Intent.createChooser(sendIntent, "Send Emergency Media via");
+        chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        startActivity(chooser);
+
+    }
+
+    private String getMimeType(Uri uri) {
+        String type = getContentResolver().getType(uri);
+        return type != null ? type : "*/*";
+    }
+
+
+
+
+    public void startServiceV(View view) {
         List<String> permissionList = new ArrayList<>();
         for (String permission : permissions) {
             if (ContextCompat.checkSelfPermission(this, permission) != PackageManager.PERMISSION_GRANTED) {
@@ -329,96 +281,123 @@ public class MainActivity extends AppCompatActivity {
         }
 
         if (!permissionList.isEmpty()) {
-            //Request permission
             ActivityCompat.requestPermissions(this, permissionList.toArray(new String[0]), REQUEST_CODE);
         } else {
-            // All permissions are already granted, you can proceed with your tasks.
             LocationManager locationManager = (LocationManager) getSystemService(LOCATION_SERVICE);
             boolean isLocationEnabled = locationManager != null && locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER);
 
             if (!isLocationEnabled) {
-                // Location settings are not enabled, show a dialog to prompt the user to enable them
-                LocationRequest locationRequest = LocationRequest.create();
-                locationRequest.setPriority(LocationRequest.PRIORITY_HIGH_ACCURACY);
-                locationRequest.setInterval(10000);
-                locationRequest.setFastestInterval(10000 / 2);
+                LocationRequest locationRequest = new LocationRequest.Builder(
+                        Priority.PRIORITY_HIGH_ACCURACY,
+                        10_000L // interval
+                ).setMinUpdateIntervalMillis(5_000L)
+                        .build();
 
-                LocationSettingsRequest.Builder locationSettingRequestBuilder = new LocationSettingsRequest.Builder();
-
-                locationSettingRequestBuilder.addLocationRequest(locationRequest);
-                locationSettingRequestBuilder.setAlwaysShow(true);
+                LocationSettingsRequest.Builder builder = new LocationSettingsRequest.Builder();
+                builder.addLocationRequest(locationRequest);
+                builder.setAlwaysShow(true);
 
                 SettingsClient settingsClient = LocationServices.getSettingsClient(MainActivity.this);
+                Task<LocationSettingsResponse> task = settingsClient.checkLocationSettings(builder.build());
 
-                Task<LocationSettingsResponse> task = settingsClient.checkLocationSettings(locationSettingRequestBuilder.build());
-
-                task.addOnFailureListener(MainActivity.this, new OnFailureListener() {
-                    @Override
-                    public void onFailure(@NonNull Exception e) {
-                        if (e instanceof ResolvableApiException) {
-
-                            try {
-                                ResolvableApiException resolvableApiException = (ResolvableApiException) e;
-                                resolvableApiException.startResolutionForResult(MainActivity.this, REQUEST_CHECK_SETTING);
-                            } catch (IntentSender.SendIntentException ex) {
-                                throw new RuntimeException(ex);
-                            }
+                task.addOnFailureListener(MainActivity.this, e -> {
+                    if (e instanceof ResolvableApiException) {
+                        try {
+                            ((ResolvableApiException) e).startResolutionForResult(MainActivity.this, REQUEST_CHECK_SETTING);
+                        } catch (IntentSender.SendIntentException ex) {
+                            throw new RuntimeException(ex);
                         }
                     }
                 });
-            }else {
-                Intent notificationIntent = new Intent(this,ServiceMine.class);
+            } else {
+                Intent notificationIntent = new Intent(this, ServiceMine.class);
                 notificationIntent.setAction("Start");
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                     getApplicationContext().startForegroundService(notificationIntent);
                     Snackbar.make(findViewById(android.R.id.content),"Service Started!", Snackbar.LENGTH_LONG).show();
                     isServiceActive = true;
                     updateServiceStatus();
+
+                    // Show media capture dialog after service starts
+                    showMultimediaDialog();
                 }
             }
         }
     }
+
+    private void showMultimediaDialog() {
+        String[] options = {"Photo", "Video", "Voice", "Skip"};
+        new AlertDialog.Builder(this)
+                .setTitle("Send Multimedia Alert")
+                .setItems(options, (dialog, which) -> {
+                    switch (which) {
+                        case 0: checkAndOpenCameraForPhoto(); break;
+                        case 1: checkAndOpenCameraForVideo(); break;
+                        case 2: checkAndRecordVoice(); break;
+                        case 3: dialog.dismiss(); break;
+                    }
+                }).show();
+    }
+
+    private void checkAndOpenCameraForPhoto() {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED ||
+                ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.CAMERA, Manifest.permission.WRITE_EXTERNAL_STORAGE}, REQUEST_IMAGE_CAPTURE);
+        } else { openCameraForPhoto(); }
+    }
+
+    private void checkAndOpenCameraForVideo() {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED ||
+                ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.CAMERA, Manifest.permission.WRITE_EXTERNAL_STORAGE}, REQUEST_VIDEO_CAPTURE);
+        } else { openCameraForVideo(); }
+    }
+
+    private void checkAndRecordVoice() {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED ||
+                ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.RECORD_AUDIO, Manifest.permission.WRITE_EXTERNAL_STORAGE}, REQUEST_AUDIO_RECORD);
+        } else { recordVoice(); }
+    }
+
+    private void openCameraForPhoto() {
+        Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+        photoLauncher.launch(intent);
+    }
+
+    private void openCameraForVideo() {
+        Intent intent = new Intent(MediaStore.ACTION_VIDEO_CAPTURE);
+        videoLauncher.launch(intent);
+    }
+
+    private void recordVoice() {
+        Intent intent = new Intent(MediaStore.Audio.Media.RECORD_SOUND_ACTION);
+        audioLauncher.launch(intent);
+    }
+
 
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        if (requestCode == REQUEST_CODE) {
-            // Check if all permissions are granted
-            boolean allPermissionsGranted = true;
-            for (int result : grantResults) {
-                if (result != PackageManager.PERMISSION_GRANTED) {
-                    allPermissionsGranted = false;
-                    break;
-                }
+
+        if(requestCode == REQUEST_CODE || requestCode == REQUEST_IMAGE_CAPTURE || requestCode == REQUEST_VIDEO_CAPTURE || requestCode == REQUEST_AUDIO_RECORD){
+            boolean allGranted = true;
+            for(int result : grantResults){
+                if(result != PackageManager.PERMISSION_GRANTED) { allGranted = false; break; }
             }
-
-            if (allPermissionsGranted) {
-                // All permissions are granted, you can proceed with your tasks.
-                // For example, start your main activity or perform other operations.
-
+            if(allGranted){
+                if(requestCode ==  REQUEST_IMAGE_CAPTURE) openCameraForPhoto();
+                else if(requestCode ==REQUEST_VIDEO_CAPTURE) openCameraForVideo();
+                else if(requestCode == REQUEST_AUDIO_RECORD) recordVoice();
             } else {
-                // Some or all permissions were denied. Handle this situation.
-                Toast.makeText(this, "Some permissions were denied.", Toast.LENGTH_SHORT).show();
-
-                new AlertDialog.Builder(this).setTitle("Permission denied").setMessage("If you reject permission, You can't use this service\n\n" +
-                                "Please turn on SMS and Location permission at [Setting] > [Permission]")
-                        .setPositiveButton("PROCEED", new DialogInterface.OnClickListener() {
-                            @Override
-                            public void onClick(DialogInterface dialog, int which) {
-                                openAppSettings();
-                            }
-                        }).setNegativeButton("CLOSE", new DialogInterface.OnClickListener() {
-                            @Override
-                            public void onClick(DialogInterface dialog, int which) {
-
-                                Toast.makeText(MainActivity.this, "SMS Permission denied", Toast.LENGTH_SHORT).show();
-                                dialog.dismiss();
-                            }
-                        }).show();
+                Toast.makeText(this, "Permission denied", Toast.LENGTH_SHORT).show();
             }
         }
     }
-    private void openAppSettings() {
+
+    // --- Keep all your existing UI update methods (updateServiceStatus, updateStatusCard, updateStartButton, updateStopButton, animateStatusChange, isMyServiceRunning) unchanged ---
+
+private void openAppSettings() {
         Intent intent = new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
         intent.setData(Uri.parse("package:" + getPackageName()));
         startActivity(intent);
