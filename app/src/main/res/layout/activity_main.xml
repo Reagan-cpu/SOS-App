@@ -5,16 +5,51 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/colorSurface"
+    android:background="#F5F7FA"
     tools:context=".MainActivity">
 
-    <!-- App Bar -->
+    <!-- Gradient Background Header -->
+    <!-- NEW RESOURCE: Create 'bg_header_gradient.xml' in drawable -->
+    <View
+        android:id="@+id/headerGradient"
+        android:layout_width="match_parent"
+        android:layout_height="320dp"
+        android:background="@drawable/bg_header_gradient"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Decorative Circles - Top Right -->
+    <!-- NEW RESOURCE: Create 'bg_circle_accent.xml' in drawable -->
+    <View
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:background="@drawable/bg_circle_accent"
+        android:alpha="0.3"
+        android:layout_marginTop="-50dp"
+        android:layout_marginEnd="-50dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Decorative Circles - Top Left -->
+    <View
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:background="@drawable/bg_circle_accent"
+        android:alpha="0.2"
+        android:layout_marginTop="120dp"
+        android:layout_marginStart="-30dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- App Bar - Transparent -->
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appBarLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:elevation="4dp"
-        app:elevation="4dp"
+        android:background="@android:color/transparent"
+        android:elevation="0dp"
+        app:elevation="0dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -23,177 +58,338 @@
             android:id="@+id/topAppBar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="?attr/colorPrimary"
+            android:background="@android:color/transparent"
             app:navigationIcon="@drawable/arrow_back"
-            app:navigationIconTint="?attr/colorOnPrimary"
+            app:navigationIconTint="#FFFFFF"
             app:title="Emergency Service"
-            app:titleTextColor="?attr/colorOnPrimary" />
+            app:titleTextColor="#FFFFFF" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
+        android:scrollbars="none"
+        android:clipToPadding="false"
+        android:paddingTop="60dp"
         app:layout_constraintTop_toBottomOf="@+id/appBarLayout"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toBottomOf="parent">
 
-        <!-- Main Content -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:gravity="center"
-            android:padding="32dp"
-            app:layout_behavior="@string/appbar_scrolling_view_behavior">
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="32dp">
 
-            <!-- Status Indicator -->
+            <!-- Floating Status Card with 3D Effect -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/statusCard"
-                android:layout_width="200dp"
-                android:layout_height="200dp"
-                android:layout_marginBottom="48dp"
-                app:cardCornerRadius="100dp"
-                app:cardElevation="8dp"
-                app:cardBackgroundColor="?attr/colorSurfaceVariant"
-                app:strokeColor="?attr/colorOutline">
+                android:layout_width="240dp"
+                android:layout_height="240dp"
+                android:layout_marginBottom="40dp"
+                app:cardCornerRadius="120dp"
+                app:cardElevation="16dp"
+                app:cardBackgroundColor="#FFFFFF">
+
+                <!-- Inner Ring -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="200dp"
+                    android:layout_height="200dp"
+                    android:layout_gravity="center"
+                    app:cardCornerRadius="100dp"
+                    app:cardElevation="0dp"
+                    app:cardBackgroundColor="#F8F9FA"
+                    app:strokeColor="#E0E0E0"
+                    app:strokeWidth="2dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:padding="20dp">
+
+                        <!-- Icon Background Circle -->
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="100dp"
+                            android:layout_height="100dp"
+                            android:layout_marginBottom="12dp"
+                            app:cardCornerRadius="50dp"
+                            app:cardElevation="0dp"
+                            app:cardBackgroundColor="#FFE0E6">
+
+                            <ImageView
+                                android:id="@+id/statusIcon"
+                                android:layout_width="56dp"
+                                android:layout_height="56dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/safety_check_off"
+                                app:tint="#FF6B6B" />
+
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <TextView
+                            android:id="@+id/statusText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Service Inactive"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:textColor="#424242"
+                            android:textAlignment="center"
+                            android:fontFamily="@font/roboto_medium" />
+
+                    </LinearLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Service Description Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="32dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="28dp"
+                app:cardElevation="12dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
                     android:orientation="vertical"
+                    android:padding="32dp"
                     android:gravity="center">
 
+                    <!-- NEW RESOURCE: Create 'ic_shield_star.xml' in drawable -->
                     <ImageView
-                        android:id="@+id/statusIcon"
-                        android:layout_width="80dp"
-                        android:layout_height="80dp"
-                        android:src="@drawable/safety_check_off"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:src="@drawable/ic_shield_star"
                         android:layout_marginBottom="16dp"
-                        android:padding="16dp"
-                        app:tint="?attr/colorOnSurfaceVariant" />
+                        app:tint="#FF6B6B" />
 
                     <TextView
-                        android:id="@+id/statusText"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Service Inactive"
-                        android:textSize="16sp"
+                        android:text="Emergency Monitoring"
+                        android:textSize="26sp"
                         android:textStyle="bold"
-                        android:textColor="?attr/colorOnSurfaceVariant"
-                        android:textAlignment="center" />
+                        android:textColor="#212121"
+                        android:layout_marginBottom="12dp"
+                        android:textAlignment="center"
+                        android:fontFamily="@font/roboto_medium" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Activate background monitoring to enable instant emergency response and location tracking for your safety."
+                        android:textSize="15sp"
+                        android:textColor="#757575"
+                        android:textAlignment="center"
+                        android:lineSpacingExtra="4dp" />
 
                 </LinearLayout>
 
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Service Description -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginBottom="48dp"
-                android:gravity="center">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Emergency Monitoring"
-                    android:textSize="24sp"
-                    android:textStyle="bold"
-                    android:textColor="?attr/colorOnSurface"
-                    android:layout_marginBottom="8dp"
-                    android:textAlignment="center" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Activate background monitoring to enable instant emergency response and location tracking for your safety."
-                    android:textSize="16sp"
-                    android:textColor="?attr/colorOnSurfaceVariant"
-                    android:textAlignment="center"
-                    android:lineSpacingExtra="4dp"
-                    android:alpha="0.8" />
-
-            </LinearLayout>
-
-            <!-- Control Buttons -->
+            <!-- Control Buttons Container -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:gravity="center">
 
-                <!-- Start Service Button -->
+                <!-- Start Service Button - Hero Style -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/start"
                     android:enabled="true"
                     android:layout_width="match_parent"
-                    android:layout_height="64dp"
+                    android:layout_height="72dp"
                     android:layout_marginBottom="16dp"
                     android:onClick="startServiceV"
                     android:text="Start Monitoring"
                     android:textSize="18sp"
                     android:textStyle="bold"
-                    app:cornerRadius="32dp"
-                    app:elevation="4dp"
+                    android:textAllCaps="false"
+                    app:cornerRadius="20dp"
+                    android:elevation="12dp"
                     app:icon="@drawable/play_arrow"
                     app:iconGravity="textStart"
-                    app:iconSize="24dp"
-                    android:textColor="?attr/colorOnPrimary"
-                    app:backgroundTint="?attr/colorPrimary"
-                    app:iconTint="?attr/colorOnPrimary"/>
+                    app:iconSize="28dp"
+                    android:textColor="#FFFFFF"
+                    app:backgroundTint="#FF6B6B"
+                    app:iconTint="#FFFFFF"
+                    android:fontFamily="@font/roboto_medium" />
 
-                <!-- Stop Service Button -->
+                <!-- Stop Service Button - Outlined Style -->
                 <com.google.android.material.button.MaterialButton
                     android:enabled="false"
                     android:id="@+id/stop"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="match_parent"
                     android:layout_height="64dp"
                     android:layout_marginBottom="32dp"
                     android:onClick="stopServiceV"
                     android:text="Stop Monitoring"
-                    android:textSize="18sp"
+                    android:textSize="16sp"
                     android:textStyle="bold"
-                    app:cornerRadius="32dp"
-                    app:elevation="2dp"
+                    android:textAllCaps="false"
+                    app:cornerRadius="20dp"
                     app:icon="@drawable/stop_circle"
                     app:iconGravity="textStart"
                     app:iconSize="24dp"
-                    android:textColor="?attr/colorOnSurfaceVariant"
-                    app:strokeWidth="1dp"
-                    app:strokeColor="?attr/colorOutline"
-                    app:backgroundTint="?attr/colorSurfaceVariant"
-                    app:iconTint="?attr/colorOnSurfaceVariant"/>
+                    android:textColor="#9E9E9E"
+                    app:strokeWidth="2dp"
+                    app:strokeColor="#E0E0E0"
+                    app:iconTint="#9E9E9E"
+                    android:fontFamily="@font/roboto_medium" />
 
             </LinearLayout>
 
-            <!-- Safety Tips Card -->
+            <!-- Feature Cards Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="24dp"
+                android:baselineAligned="false">
+
+                <!-- Real-time Tracking Card -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="8dp"
+                    app:cardBackgroundColor="#E8F5E9"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="4dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="20dp"
+                        android:gravity="center">
+
+                        <!-- NEW RESOURCE: Create 'ic_location_pulse.xml' in drawable -->
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:src="@drawable/ic_location_pulse"
+                            android:layout_marginBottom="8dp"
+                            app:tint="#4CAF50" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Real-time"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            android:textColor="#2E7D32"
+                            android:textAlignment="center" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Tracking"
+                            android:textSize="12sp"
+                            android:textColor="#388E3C"
+                            android:textAlignment="center" />
+
+                    </LinearLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Instant Alert Card -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="8dp"
+                    app:cardBackgroundColor="#FFF3E0"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="4dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="20dp"
+                        android:gravity="center">
+
+                        <!-- NEW RESOURCE: Create 'ic_notification_bell.xml' in drawable -->
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:src="@drawable/ic_notification_bell"
+                            android:layout_marginBottom="8dp"
+                            app:tint="#FF9800" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Instant"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            android:textColor="#E65100"
+                            android:textAlignment="center" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Alerts"
+                            android:textSize="12sp"
+                            android:textColor="#EF6C00"
+                            android:textAlignment="center" />
+
+                    </LinearLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
+
+            <!-- Safety Tips Card - Modern Design -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                app:cardBackgroundColor="?attr/colorPrimaryContainer"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="2dp"
-                app:strokeWidth="0dp">
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="8dp"
+                app:strokeColor="#E3F2FD"
+                app:strokeWidth="2dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:padding="20dp"
+                    android:padding="24dp"
                     android:gravity="center_vertical">
 
-                    <ImageView
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
-                        android:src="@drawable/chat_info"
-                        android:background="@drawable/info_icon_bg"
-                        android:padding="12dp"
-                        android:layout_marginEnd="16dp"
-                        app:tint="?attr/colorOnPrimaryContainer" />
+                    <!-- Icon with circular background -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="64dp"
+                        android:layout_height="64dp"
+                        android:layout_marginEnd="20dp"
+                        app:cardCornerRadius="32dp"
+                        app:cardElevation="0dp"
+                        app:cardBackgroundColor="#E3F2FD">
+
+                        <ImageView
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/chat_info"
+                            android:background="@drawable/info_icon_bg"
+                            android:padding="8dp"
+                            app:tint="#1976D2" />
+
+                    </com.google.android.material.card.MaterialCardView>
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -205,21 +401,58 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Safety Tip"
-                            android:textSize="16sp"
+                            android:textSize="18sp"
                             android:textStyle="bold"
-                            android:textColor="?attr/colorOnPrimaryContainer"
-                            android:layout_marginBottom="4dp" />
+                            android:textColor="#212121"
+                            android:layout_marginBottom="6dp"
+                            android:fontFamily="@font/roboto_medium" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Keep the service active when traveling alone or in unfamiliar areas for enhanced safety."
                             android:textSize="14sp"
-                            android:textColor="?attr/colorOnPrimaryContainer"
-                            android:alpha="0.8"
-                            android:lineSpacingExtra="2dp" />
+                            android:textColor="#616161"
+                            android:lineSpacingExtra="3dp" />
 
                     </LinearLayout>
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Battery Optimization Notice -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardBackgroundColor="#FFF8E1"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="4dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="20dp"
+                    android:gravity="center_vertical">
+
+                    <!-- NEW RESOURCE: Create 'ic_battery_alert.xml' in drawable -->
+                    <ImageView
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_marginEnd="16dp"
+                        android:src="@drawable/ic_battery_alert"
+                        app:tint="#F57C00" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Background monitoring optimized for minimal battery usage"
+                        android:textSize="13sp"
+                        android:textColor="#E65100"
+                        android:lineSpacingExtra="2dp" />
 
                 </LinearLayout>
 
@@ -228,6 +461,5 @@
         </LinearLayout>
 
     </androidx.core.widget.NestedScrollView>
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>

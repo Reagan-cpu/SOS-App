@@ -5,19 +5,22 @@ import android.os.Bundle;
 import android.view.View;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.cardview.widget.CardView;
 
+import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.color.DynamicColors;
 
 public class HomeActivity extends AppCompatActivity {
 
-    CardView registerContact, editMessage,sosguid,helpline, showContact,Info, btnSosService;
+    // Use MaterialCardView for stacked cards
+    MaterialCardView registerContact, editMessage, sosguid, helpline, showContact, Info, btnSosService;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         DynamicColors.applyToActivitiesIfAvailable(getApplication());
         setContentView(R.layout.activity_home);
+
+        // Initialize all MaterialCardViews
         registerContact = findViewById(R.id.registerContact);
         editMessage = findViewById(R.id.editMessage);
         btnSosService = findViewById(R.id.btnSosService);
@@ -26,61 +29,40 @@ public class HomeActivity extends AppCompatActivity {
         Info = findViewById(R.id.Info);
         showContact = findViewById(R.id.showContact);
 
-
-        registerContact.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(HomeActivity.this, RegisterNumberActivity.class);
-                startActivity(intent);
-            }
+        // Add click listeners
+        registerContact.setOnClickListener(v -> {
+            Intent intent = new Intent(HomeActivity.this, RegisterNumberActivity.class);
+            startActivity(intent);
         });
 
-        editMessage.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(HomeActivity.this, EditMessageActivity.class);
-                startActivity(intent);
-            }
+        editMessage.setOnClickListener(v -> {
+            Intent intent = new Intent(HomeActivity.this, EditMessageActivity.class);
+            startActivity(intent);
         });
 
-        btnSosService.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(HomeActivity.this, MainActivity.class);
-                startActivity(intent);
-            }
-        });
-        sosguid.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-
-                Intent intent = new Intent(HomeActivity.this, Guide.class);
-                startActivity(intent);
-            }
-        });
-        helpline.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-
-                Intent intent = new Intent(HomeActivity.this, SosCall.class);
-                startActivity(intent);
-            }
-        });
-        Info.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(HomeActivity.this, Instructions.class);
-                startActivity(intent);
-
-            }
+        btnSosService.setOnClickListener(v -> {
+            Intent intent = new Intent(HomeActivity.this, MainActivity.class);
+            startActivity(intent);
         });
 
-        showContact.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(HomeActivity.this, ShowContact.class);
-                startActivity(intent);
-            }
+        sosguid.setOnClickListener(v -> {
+            Intent intent = new Intent(HomeActivity.this, Guide.class);
+            startActivity(intent);
+        });
+
+        helpline.setOnClickListener(v -> {
+            Intent intent = new Intent(HomeActivity.this, SosCall.class);
+            startActivity(intent);
+        });
+
+        Info.setOnClickListener(v -> {
+            Intent intent = new Intent(HomeActivity.this, Instructions.class);
+            startActivity(intent);
+        });
+
+        showContact.setOnClickListener(v -> {
+            Intent intent = new Intent(HomeActivity.this, ShowContact.class);
+            startActivity(intent);
         });
     }
 }
